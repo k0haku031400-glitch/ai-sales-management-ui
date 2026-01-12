@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Revolution | 教育型AI営業管理ソフト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+
+        .transcript-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .transcript-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .transcript-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-item.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <!-- サイドバー -->
+    <nav class="hidden md:flex flex-col w-64 bg-slate-900 text-slate-300 h-full shadow-xl z-20">
+        <div class="p-8">
+            <h1 class="text-xl font-bold text-white tracking-tight leading-tight">
+                教育型AI<br>営業管理ソフト
+            </h1>
+            <p class="text-[10px] text-slate-500 mt-2 tracking-widest uppercase">AI Revolution for BtoC</p>
+        </div>
+        <div class="flex-1 flex flex-col gap-1 p-4">
+            <button onclick="navigate('vision')" id="nav-vision" class="nav-item active flex items-center p-3 rounded-lg hover:bg-slate-800 transition-all">
+                <i class="fas fa-graduation-cap w-8"></i>
+                <span class="font-medium">教育・ビジョン</span>
+            </button>
+            <button onclick="navigate('demo')" id="nav-demo" class="nav-item flex items-center p-3 rounded-lg hover:bg-slate-800 transition-all">
+                <i class="fas fa-play-circle w-8"></i>
+                <span class="font-medium">AIコーチング体験</span>
+            </button>
+            <button onclick="navigate('impact')" id="nav-impact" class="nav-item flex items-center p-3 rounded-lg hover:bg-slate-800 transition-all">
+                <i class="fas fa-chart-pie w-8"></i>
+                <span class="font-medium">データと成果</span>
+            </button>
+            <button onclick="navigate('plan')" id="nav-plan" class="nav-item flex items-center p-3 rounded-lg hover:bg-slate-800 transition-all">
+                <i class="fas fa-rocket w-8"></i>
+                <span class="font-medium">導入フロー</span>
+            </button>
+        </div>
+        <div class="p-6 border-t border-slate-800 text-[10px] text-slate-500">
+            &copy; 2024 AI Revolution Inc.
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-50 relative pb-20 md:pb-0" id="main-content">
+        
+        <!-- セクション1: ビジョン -->
+        <section id="view-vision" class="min-h-full p-6 md:p-12 fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block">BtoC営業の新しいスタンダード</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                        単なる「管理」を卒業し、<br>
+                        <span class="text-blue-600">「自動教育」</span>が自走する組織へ。
+                    </h2>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                        BtoC営業の命運を分けるのは、属人的な「センス」ではありません。<br>
+                        トップ層の「勝ちパターン」を組織全体で共有する仕組みが、売上を支えます。
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold border-l-4 border-blue-600 pl-4">BtoC営業組織の課題</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100 flex gap-4">
+                                <div class="text-blue-600 font-bold">01</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">エースの属人化</h4>
+                                    <p class="text-xs text-slate-500">特定の担当者しか売れず、教育が追いつかない。</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100 flex gap-4">
+                                <div class="text-blue-600 font-bold">02</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">商談のブラックボックス化</h4>
+                                    <p class="text-xs text-slate-500">成約・失注の真の理由が見えず、改善ができない。</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100 flex gap-4">
+                                <div class="text-blue-600 font-bold">03</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">報告業務の負担</h4>
+                                    <p class="text-xs text-slate-500">SFAへの入力に追われ、本来の接客時間が削られる。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 p-8 rounded-3xl text-white shadow-2xl relative">
+                        <h4 class="text-xl font-bold mb-6 text-blue-400">AI Revolutionの解決策</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-blue-500"></i>
+                                <span><b>エースの脳内をAI化:</b> 録音データから「売れるトーク」を解析。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-blue-500"></i>
+                                <span><b>リアルタイム助言:</b> 商談後にAIが即座にフィードバック。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-blue-500"></i>
+                                <span><b>SFA自動記録:</b> 音声から日報を自動作成・連携。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション2: デモ -->
+        <section id="view-demo" class="hidden min-h-full p-6 md:p-12 fade-in">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-10 text-center">
+                    <h2 class="text-3xl font-bold mb-3">AIリアルタイムコーチング体験</h2>
+                    <p class="text-slate-600 text-sm">実際のBtoC商談（リフォーム提案）を想定したAI解析のデモです。</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-1">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fas fa-cog"></i> 設定</h3>
+                            <p class="text-[10px] text-slate-400 uppercase font-bold mb-2">シナリオ</p>
+                            <div class="text-sm font-bold text-slate-700 bg-slate-100 p-3 rounded mb-6">住宅設備・即決クロージング</div>
+                            <button id="play-btn" onclick="toggleSimulation()" class="w-full py-4 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition flex items-center justify-center gap-3 shadow-lg">
+                                <i class="fas fa-play"></i> 再生開始
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 h-[500px] flex flex-col overflow-hidden">
+                            <div class="bg-slate-900 p-3 text-white text-xs font-bold flex justify-between">
+                                <span>LIVE TRANSCRIPT</span>
+                                <span class="text-red-500 animate-pulse">● REC</span>
+                            </div>
+                            <div id="transcript-container" class="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/50 transcript-scroll">
+                                <p class="text-center text-slate-400 text-sm mt-20">再生ボタンを押すと解析デモが始まります</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション3: 成果 -->
+        <section id="view-impact" class="hidden min-h-full p-6 md:p-12 fade-in">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold mb-10 text-center">データが証明する「教育」の効果</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm">
+                        <h3 class="font-bold mb-6 italic text-blue-600">成約率（CVR）の劇的な変化</h3>
+                        <div class="chart-container">
+                            <canvas id="conversionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm">
+                        <h3 class="font-bold mb-6 italic text-blue-600">組織能力のバランス</h3>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 bg-white p-8 rounded-2xl shadow-sm border border-blue-100">
+                    <h3 class="font-bold text-xl mb-6 text-center">従来の管理ツールとの比較</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200">
+                                    <th class="p-4 text-left">比較項目</th>
+                                    <th class="p-4 text-left">一般的なSFA</th>
+                                    <th class="p-4 text-left text-blue-600">AI Revolution</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4 font-bold">主な目的</td>
+                                    <td class="p-4">管理者が数字を追うため</td>
+                                    <td class="p-4 bg-blue-50">現場のスキルを上げるため</td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4 font-bold">入力負荷</td>
+                                    <td class="p-4">重い（手入力必須）</td>
+                                    <td class="p-4 bg-blue-50">ほぼゼロ（AIが自動生成）</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold">教育効果</td>
+                                    <td class="p-4">面談での結果論指導</td>
+                                    <td class="p-4 bg-blue-50">商談直後の即時コーチング</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション4: プラン -->
+        <section id="view-plan" class="hidden min-h-full p-6 md:p-12 fade-in text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-extrabold mb-8">導入ロードマップ</h2>
+                <div class="space-y-6 text-left mb-16">
+                    <div class="flex gap-6 items-center p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold">エース解析（2週間）</h4>
+                            <p class="text-sm text-slate-500">貴社のトップ層の商談をAIが学習し、評価基準を構築します。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-center p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold">カスタムAI構築（1週間）</h4>
+                            <p class="text-sm text-slate-500">組織のルールや商材に合わせたアドバイスロジックを搭載します。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-center p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <div class="w-12 h-12 rounded-full bg-blue-400 text-white flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold">全社稼働（最短1ヶ月〜）</h4>
+                            <p class="text-sm text-slate-500">全担当者がAIコーチを携え、自走する組織へと変わります。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-600 p-10 rounded-3xl text-white shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-4">お問い合わせ・デモ予約</h3>
+                    <p class="mb-8 opacity-90">まずは貴社のエースの「凄さ」を可視化してみませんか？</p>
+                    <button class="bg-white text-blue-600 px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl transition">無料相談を申し込む</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- モバイルナビ -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-slate-900 flex justify-around p-3 border-t border-slate-800 z-50 text-white">
+        <button onclick="navigate('vision')" class="flex flex-col items-center"><i class="fas fa-graduation-cap"></i><span class="text-[8px]">ビジョン</span></button>
+        <button onclick="navigate('demo')" class="flex flex-col items-center"><i class="fas fa-play-circle"></i><span class="text-[8px]">デモ</span></button>
+        <button onclick="navigate('impact')" class="flex flex-col items-center"><i class="fas fa-chart-pie"></i><span class="text-[8px]">成果</span></button>
+        <button onclick="navigate('plan')" class="flex flex-col items-center"><i class="fas fa-rocket"></i><span class="text-[8px]">導入</span></button>
+    </div>
+
+    <script>
+        const state = { step: 0, timer: null, isRunning: false };
+        const demoData = [
+            { s: 'staff', n: '担当', t: 'いかがでしょうか？最新モデルなら光熱費が年間でこれだけお得になります。' },
+            { s: 'customer', n: 'お客様', t: 'うーん、確かにお得だけど、初期費用が高いわよね。主人とも相談しないと...' },
+            { s: 'staff', n: '担当', t: 'そうですよね。今月ならさらに5万円お値引きできるのですが！', ai: { type: 'warn', m: '⚠️ 安易な値引き提示はNG。お客様は「家計の不安」より「ご主人を説得する材料」を求めています。' } },
+            { s: 'customer', n: 'お客様', t: '値引きより、主人が納得するような具体的な保証プランとかがあればいいんだけど。' },
+            { s: 'staff', n: '担当', t: '失礼しました。ご主人様も安心いただける10年保証の内容を詳しくご説明しますね。', ai: { type: 'success', m: '✅ ナイスフォロー！お客様の真のニーズ（納得感と安心）にシフトしました。' } }
+        ];
+
+        function navigate(viewId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            const activeNav = document.getElementById(`nav-${viewId}`);
+            if (activeNav) activeNav.classList.add('active');
+            if (viewId === 'impact') setTimeout(initCharts, 100);
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        function toggleSimulation() {
+            if(state.isRunning) {
+                clearTimeout(state.timer);
+                state.isRunning = false;
+                document.getElementById('play-btn').innerText = '再生再開';
+                return;
+            }
+            state.isRunning = true;
+            document.getElementById('play-btn').innerText = '一時停止';
+            if(state.step === 0) document.getElementById('transcript-container').innerHTML = '';
+            runSim();
+        }
+
+        function runSim() {
+            if(state.step >= demoData.length) {
+                state.isRunning = false;
+                state.step = 0;
+                document.getElementById('play-btn').innerText = '最初から再生';
+                return;
+            }
+            const data = demoData[state.step];
+            const container = document.getElementById('transcript-container');
+            const div = document.createElement('div');
+            div.className = `flex flex-col mb-4 fade-in ${data.s === 'staff' ? 'items-end' : 'items-start'}`;
+            div.innerHTML = `<span class="text-[10px] text-slate-400 mb-1">${data.n}</span>
+                            <div class="p-3 rounded-xl text-sm ${data.s === 'staff' ? 'bg-slate-800 text-white rounded-tr-none' : 'bg-white border text-slate-800 rounded-tl-none'} shadow-sm">
+                                ${data.t}
+                            </div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+
+            if(data.ai) {
+                setTimeout(() => {
+                    const ai = document.createElement('div');
+                    ai.className = `p-4 rounded-xl text-xs border-l-4 mb-4 fade-in ${data.ai.type === 'warn' ? 'bg-orange-50 border-orange-500' : 'bg-blue-50 border-blue-500'}`;
+                    ai.innerHTML = `<div class="font-bold mb-1"><i class="fas fa-robot"></i> AI解析</div>${data.ai.m}`;
+                    container.appendChild(ai);
+                    container.scrollTop = container.scrollHeight;
+                }, 800);
+            }
+            state.step++;
+            state.timer = setTimeout(runSim, 3000);
+        }
+
+        let charts = [];
+        function initCharts() {
+            if (charts.length > 0) return;
+            const config1 = {
+                type: 'bar',
+                data: { labels: ['導入前', '1ヶ月', '3ヶ月'], datasets: [{ label: '成約率', data: [15, 28, 42], backgroundColor: ['#cbd5e1', '#64748b', '#3b82f6'], borderRadius: 8 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            };
+            const config2 = {
+                type: 'radar',
+                data: { labels: ['教育速度', '再現性', '報告効率', '可視化', '管理'], datasets: [{ label: '導入後', data: [5, 5, 5, 5, 4], borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)' }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            };
+            charts.push(new Chart(document.getElementById('conversionChart'), config1));
+            charts.push(new Chart(document.getElementById('comparisonChart'), config2));
+        }
+
+        window.onload = () => navigate('vision');
+    </script>
+</body>
+</html>
